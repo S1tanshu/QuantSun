@@ -30,3 +30,7 @@ dist-ssr
 .env*
 !.env.example
 quantos-data/
+
+# local backend
+server/quantsun.db
+server/quantsun.db-*

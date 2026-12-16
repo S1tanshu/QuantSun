@@ -53,26 +53,38 @@ Built by a student, for students who can't afford the alternatives.
 
 | Layer | Technology |
 |-------|-----------|
-| UI | React 18 (single JSX file, no build step to run it) |
-| Persistence | `localStorage` (no backend, no database) |
+| UI | React 19, multi-page (react-router), split into pages/components/lib/data modules |
+| Backend | Node.js + Express REST API (`server/`) |
+| Database | SQLite (`better-sqlite3`), file at `server/quantsun.db` |
+| Persistence | Content in SQLite (admin-editable), student progress in `localStorage` |
 | Fonts | Syne (headings), Inter (body), JetBrains Mono (code/labels) |
-| Hosting | Cloudflare Pages (free, unlimited bandwidth) |
 | AI features | User's own API key — Groq / Gemini / Mistral / Anthropic |
-| Data pipeline | GitHub raw JSON (optional, replaces hardcoded arrays) |
 
 ---
 
 ## Running Locally
 
-
-**Local dev with hot-reload:**
+**Local full-stack dev (React frontend + Express/SQLite backend):**
 ```bash
-git clone https://github.com/YOUR_USERNAME/Quant Sun
-cd Quant Sun
-npm create vite@latest . -- --template react
-# Replace src/App.jsx content with Quant Sun_v1_20.jsx content
-npm install && npm run dev
+git clone https://github.com/S1tanshu/QuantSun
+cd QuantSun
+npm install
+npm run seed       # creates server/quantsun.db, seeds all content, creates the admin account
+npm run dev        # starts Express API on :4001 + Vite dev server on :5173
 ```
+Open http://localhost:5173 — the app reads all content (courses, competitions, internships, jobs, career paths, schedules) from the local database through the REST API.
+
+**Admin Panel:** http://localhost:5173/admin — default credentials `admin` / `quantsun-admin` (override at seed time with `ADMIN_USERNAME` / `ADMIN_PASSWORD` env vars). From there you can create/edit/delete courses, competitions, internships, jobs, career paths and lecture schedules; changes go live immediately, no redeploy.
+
+**Other commands:**
+```bash
+npm run seed:reset # wipe content tables and reseed from the bundled data
+npm run build      # production build of the frontend
+npm start          # serve the built frontend + API from one Express process
+npm run lint       # eslint
+```
+
+> Student progress (course ticks, interview history, networking contacts) still lives only in your browser's localStorage. Only platform content lives in the database.
 
 ---
 
